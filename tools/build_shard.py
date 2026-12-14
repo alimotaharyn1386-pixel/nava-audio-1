@@ -26,7 +26,7 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 
 def fetch(url, api=False, timeout=120):
-    h = {"User-Agent": f"nava-audio-shard/1.1 (+https://github.com/{REPO})"}
+    h = {"User-Agent": f"nava-audio-shard/1.2 (+https://github.com/{REPO})"}
     if api:
         h["Accept"] = "application/vnd.github+json"
         if TOKEN: h["Authorization"] = "Bearer " + TOKEN
@@ -66,6 +66,32 @@ def release_assets(repo, pattern):
 
 def source_key(name):
     return re.sub(r"[^a-z]", "", (name or "").lower())
+
+
+def self_served_index():
+    """Tracks nava-music serves itself (no file in this store): the Wikimedia classics in js/data.js (played from
+    upload.wikimedia.org, being copied here by ingest.yml with catalogueId) and the NAVA generative sketches
+    (synthesised in the browser, no audio file). Listed so the manifest indexes every stored/served source."""
+    try:
+        js = fetch(RAW + "js/data.js").decode()
+    except Exception as e:
+        print("::warning::cannot read js/data.js", e, file=sys.stderr)
+        return {}
+    classics = []
+    for m in re.finditer(r'C\("(c\d+)",(.*?)\),\s*$', js, re.M):
+        strs = re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2))
+        lic = "Public domain" if re.search(r',\s*PD\s*,', m.group(2)) else next((x for x in strs if x.startswith(("CC ", "Public domain"))), None)
+        path = next((x for x in strs if re.match(r"(transcoded/)?[0-9a-f]/[0-9a-f]{2}/", x)), None)
+        page = strs[strs.index(path) + 1] if path and strs.index(path) + 1 < len(strs) else None
+        classics.append({"id": m.group(1), "title": strs[0] if strs else None, "performer": strs[3] if len(strs) > 3 else None,
+                         "licence": lic, "src": "https://upload.wikimedia.org/wikipedia/commons/" + path if path else None,
+                         "page": "https://commons.wikimedia.org/wiki/File:" + page if page else None, "servedBy": "upload.wikimedia.org"})
+    gen = re.search(r"const GEN = \[(.*?)\n  \];", js, re.S)
+    albums = re.findall(r'id: "([a-z-]+)", title: "([^"]+)".*?\n\s*t: \[([^\]]*)\]', gen.group(1), re.S) if gen else []
+    sketches = [{"album": a, "title": t, "tracks": len(re.findall(r'"[^"]*"', ts))} for a, t, ts in albums]
+    return {"classics": classics,
+            "sketches": {"source": "nava", "licence": "Original - NAVA generative sketch", "servedBy": "synthesised in the browser (no audio file)",
+                         "albums": sketches, "count": sum(x["tracks"] for x in sketches)}}
 
 
 def main():
@@ -149,7 +175,15 @@ def main():
         "files": files,
         "overflow": [{"id": i[3]["id"], "file": i[0], "size": i[1], "shard": next(n + 1 for n, s in enumerate(shards) if i in s)} for i in later],
         "missingInReleases": missing, "skippedByPolicy": len(skipped),
+        "sources": {k: {"name": v.get("name"), "mode": v.get("mode"), "offline": v.get("offline"), **({"newTracks": v["newTracks"]} if v.get("newTracks") else {})}
+                    for k, v in srcs.items()},
+        "storedBySource": {},
+        "selfServed": self_served_index(),
     }
+    for e in files.values():
+        manifest["storedBySource"][e["source"]] = manifest["storedBySource"].get(e["source"], 0) + 1
+    for cl in manifest["selfServed"].get("classics", []):
+        cl["mirroredAs"] = next((n for n, e in files.items() if (e.get("track") or {}).get("catalogueId") == cl["id"]), None)
     with open(os.path.join(OUT, "manifest.json"), "w") as f: json.dump(manifest, f, indent=1, ensure_ascii=False)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(OUT, "index.html"), "w") as f:

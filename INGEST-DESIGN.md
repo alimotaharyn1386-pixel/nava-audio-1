@@ -1,8 +1,22 @@
-# NAVA audio store: ingestion design (prepared 2026-12-14, not yet deployed)
+# NAVA audio store: ingestion design
 
-Status: blocked at repo creation. The PAT `github-nava` returns 403 "Resource not accessible by personal access token"
-on `POST /user/repos`. Nothing has been created on GitHub. The files here are ready to push the moment the
-permission exists.
+Status (2026-12-14): repos nava-audio-1/-2 exist; `ingest.yml` + `tools/ingest.py` are live in nava-audio-1.
+GitHub Pages is NOT enabled yet on either repo (the token cannot enable it: `POST /pages` needs Pages write), so
+`deploy.yml` builds the shard but cannot publish it until Pages is switched on (Settings -> Pages -> Source: GitHub Actions).
+
+Policy v2 (Ali, 2026-12-14: "every source that is legally mirrorable"): mirror = Wikimedia Commons, Internet Archive
+(netlabels, etree/Live Music Archive, opensource_audio), Incompetech, ccMixter (all remix parents CC on ccMixter);
+mirror-frozen = the 211 Jamendo files (pending Jamendo permission); stream-only = Audius and new Jamendo tracks (official
+APIs, never copied); self = NAVA sketches and the Wikimedia classics in nava-music (indexed in manifest.json `selfServed`;
+the classics are also copied here first, with `catalogueId`); none = SoundCloud, Pixabay, Udio, bulk Freesound; off = FMA
+(no API, no scraping). NonCommercial licences are accepted while NAVA stays non-commercial (`nc: true` per track).
+
+Implementation notes beyond the original plan: ccMixter files download only with the file page as Referer (as in a
+browser); ccMixter uploads are rejected when a remix parent is outside ccMixter, not returned by the API, sampling+/ND,
+or when NC/SA of a parent does not carry over. Internet Archive community uploads (opensource_audio) need a named creator
+and a real title. ND files: byte copy of an MP3/Ogg the source serves (for the Live Music Archive usually the archive's
+own VBR MP3 derivative, noted in `ndNote`), max 25 MB. Durations 30 s - 15 min. Three processing failures in a row stop
+a source for that run.
 
 ## Findings that shape the design
 - The current Releases mirror (nava-music `audio-1`) has 211 files, 651 MB. **All 211 are Jamendo (`jm-*`).**
@@ -24,7 +38,7 @@ permission exists.
   not git). `data/ingest.json` (git, small) holds the per-track licence/attribution record (REPORT §7.4 schema).
   This keeps nava-music's main and its catalogue workflow untouched.
 
-## Workflow `ingest.yml` (nava-audio-1), cron `37 3 * * *` daily + workflow_dispatch
+## Workflow `ingest.yml` (nava-audio-1), cron `37 3 * * *` daily + workflow_dispatch (original plan; see notes above)
 1. Load the policy (`sources.json`, same content as nava-music `data/sources.json`). Only `mode: "mirror"` sources run.
 2. Adapters, public APIs, no keys:
    - **Wikimedia Commons**: API `list=categorymembers` / `generator=search` on audio files (ogg/flac/wav/mp3) in music

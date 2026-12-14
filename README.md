@@ -13,10 +13,13 @@ flagged `pending-jamendo-permission` in `manifest.json`: no offline save and no 
 gives written permission (its API terms rule out apps designed for caching or offline access).
 
 **New open tracks (`ingest.yml`).** Once a day `tools/ingest.py` takes up to 25 new tracks (first batch capped at
-200) from the public APIs of Wikimedia Commons, the Internet Archive (netlabels / opensource_audio, only items whose
-metadata carries a Creative Commons or public-domain licence) and Incompetech (CC BY 4.0). Sources and licences are
-gated by [`data/sources.json`](data/sources.json) and [`data/blocklist.json`](data/blocklist.json); Audius,
-SoundCloud, Pixabay, Udio, bulk Freesound and new Jamendo copies are never used. Each track gets a licence and
+200) from the public APIs of Wikimedia Commons, the Internet Archive (netlabels, the Live Music Archive and opensource_audio,
+only items whose metadata carries a Creative Commons or public-domain licence), Incompetech (CC BY 4.0) and ccMixter
+(only remixes whose every source is a Creative Commons upload on ccMixter). NonCommercial tracks are marked `nc` and used
+only while NAVA stays non-commercial. Sources and licences are
+gated by [`data/sources.json`](data/sources.json) and [`data/blocklist.json`](data/blocklist.json); Audius and
+new Jamendo tracks are stream-only (played through their official APIs, never copied); SoundCloud, Pixabay, Udio,
+bulk Freesound and FMA scraping are never used. Each track gets a licence and
 attribution record in [`data/ingest.json`](data/ingest.json); the files are stored in this repo's Releases
 (`ingest-N`), not in git. See [`INGEST-DESIGN.md`](INGEST-DESIGN.md).
 

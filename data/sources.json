@@ -1,24 +1,158 @@
 {
- "note": "NAVA source policy (same content as nava-music data/sources.json). mode: mirror = new tracks may be copied by ingest.yml; mirror-frozen = files already copied are served, nothing new is copied; stream = played from the source only, never copied; none = never used; off = allowed later, not active. offline = the player may keep a copy when the listener explicitly saves a track.",
- "version": 1,
+ "note": "NAVA source policy. mode: mirror = ingest.yml may copy new tracks; mirror-frozen = files already copied are served, nothing new is copied; stream-only = played in the player from the source's official API, never copied; self = served by nava-music itself; none = never used; off = allowed in principle, not active. offline = the player may keep a copy only when the listener explicitly saves a track. nc = NonCommercial licences accepted while NAVA stays non-commercial (tracks flagged nc:true).",
+ "version": 2,
  "updated": "2026-12-14",
- "licenceCodes": ["CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA", "CC BY-NC-ND", "CC BY-ND", "CC0", "PD"],
+ "licenceCodes": [
+  "CC BY",
+  "CC BY-SA",
+  "CC BY-NC",
+  "CC BY-NC-SA",
+  "CC BY-ND",
+  "CC BY-NC-ND",
+  "CC0",
+  "PD"
+ ],
  "sources": {
-  "jamendo":   {"name": "Jamendo", "prefix": "jm", "mode": "mirror-frozen", "offline": false, "flag": "pending-jamendo-permission", "newMirrors": false,
-                "why": "Jamendo API terms (2013-09-17): apps must not be designed for caching or offline access. The 211 files copied before 2026-12-14 are served unchanged with credits; no new copies and no offline save until Jamendo gives written permission."},
-  "audius":    {"name": "Audius", "prefix": "au", "mode": "stream", "offline": false, "why": "All rights reserved under Audius terms; streamed through the Audius API only, never copied."},
-  "wikimedia": {"name": "Wikimedia Commons", "prefix": "wc", "mode": "mirror", "offline": true, "licences": ["CC BY", "CC BY-SA", "CC0", "PD"], "api": "https://commons.wikimedia.org/w/api.php"},
-  "internetarchive": {"name": "Internet Archive", "prefix": "ia", "mode": "mirror", "offline": true, "collections": ["netlabels", "opensource_audio"],
-                "licences": ["CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA", "CC BY-NC-ND", "CC0", "PD"], "api": "https://archive.org/advancedsearch.php",
-                "why": "Only items with a creativecommons.org licenseurl in their metadata; no licence metadata = skipped."},
-  "incompetech": {"name": "Incompetech (Kevin MacLeod)", "prefix": "im", "mode": "mirror", "offline": true, "licences": ["CC BY"], "licenceVersion": "4.0", "api": "https://incompetech.com/music/royalty-free/pieces.json"},
-  "fma":       {"name": "Free Music Archive", "prefix": "fma", "mode": "off", "offline": true, "licences": ["CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA", "CC BY-NC-ND", "CC0", "PD"],
-                "why": "Allowed (CC tracks only), but FMA has had no public API since 2019 (api/get returns 404, checked 2026-12-14); off until an API or a licence-safe feed exists. No scraping."},
-  "ccmixter":  {"name": "ccMixter", "prefix": "ccm", "mode": "off", "offline": true, "requireCcParents": true, "licences": ["CC BY", "CC BY-NC", "CC BY-SA", "CC0"], "why": "Later, only when every remix parent is CC."},
-  "nava":      {"name": "NAVA sketches", "prefix": "nv", "mode": "self", "offline": true},
-  "soundcloud": {"name": "SoundCloud", "mode": "none"},
-  "pixabay":   {"name": "Pixabay", "mode": "none"},
-  "udio":      {"name": "Udio", "mode": "none"},
-  "freesound": {"name": "Freesound", "mode": "none", "why": "No bulk copying."}
+  "jamendo": {
+   "name": "Jamendo",
+   "prefix": "jm",
+   "mode": "mirror-frozen",
+   "offline": false,
+   "flag": "pending-jamendo-permission",
+   "newMirrors": false,
+   "why": "Jamendo API terms (2013-09-17): apps must not be designed for caching or offline access. The 211 files copied before 2026-12-14 are served unchanged with credits (flag pending-jamendo-permission); new Jamendo tracks are stream-only through the official Jamendo API; no offline save until Jamendo gives written permission.",
+   "newTracks": "stream-only"
+  },
+  "audius": {
+   "name": "Audius",
+   "prefix": "au",
+   "mode": "stream-only",
+   "offline": false,
+   "why": "All rights reserved under Audius terms; streamed through the official Audius API only, never copied."
+  },
+  "wikimedia": {
+   "name": "Wikimedia Commons",
+   "prefix": "wc",
+   "mode": "mirror",
+   "offline": true,
+   "licences": [
+    "CC BY",
+    "CC BY-SA",
+    "CC0",
+    "PD"
+   ],
+   "api": "https://commons.wikimedia.org/w/api.php",
+   "category": "Category:Audio files of music",
+   "seedCatalogueClassics": true
+  },
+  "internetarchive": {
+   "name": "Internet Archive",
+   "prefix": "ia",
+   "mode": "mirror",
+   "offline": true,
+   "collections": [
+    "netlabels",
+    "etree",
+    "opensource_audio"
+   ],
+   "licences": [
+    "CC BY",
+    "CC BY-SA",
+    "CC BY-NC",
+    "CC BY-NC-SA",
+    "CC BY-ND",
+    "CC BY-NC-ND",
+    "CC0",
+    "PD"
+   ],
+   "api": "https://archive.org/advancedsearch.php",
+   "why": "Only items whose metadata licenseurl is a creativecommons.org licence or public-domain mark; stream-only/restricted items (common in the Live Music Archive, collection etree) skipped; no licence metadata = skipped. ND items are byte-for-byte copies of an MP3/Ogg the archive serves.",
+   "perItem": 2
+  },
+  "incompetech": {
+   "name": "Incompetech (Kevin MacLeod)",
+   "prefix": "im",
+   "mode": "mirror",
+   "offline": true,
+   "licences": [
+    "CC BY"
+   ],
+   "licenceVersion": "4.0",
+   "api": "https://incompetech.com/music/royalty-free/pieces.json"
+  },
+  "fma": {
+   "name": "Free Music Archive",
+   "prefix": "fma",
+   "mode": "off",
+   "offline": true,
+   "licences": [
+    "CC BY",
+    "CC BY-SA",
+    "CC BY-NC",
+    "CC BY-NC-SA",
+    "CC BY-NC-ND",
+    "CC0",
+    "PD"
+   ],
+   "why": "Allowed in principle (CC tracks only), but FMA has had no public API since 2019 (api/get 404, checked 2026-12-14). No scraping."
+  },
+  "ccmixter": {
+   "name": "ccMixter",
+   "prefix": "ccm",
+   "mode": "mirror",
+   "offline": true,
+   "requireCcParents": true,
+   "licences": [
+    "CC BY",
+    "CC BY-SA",
+    "CC BY-NC",
+    "CC BY-NC-SA",
+    "CC0"
+   ],
+   "why": "Only uploads whose every remix parent is a ccMixter upload under an allowed CC licence (sampling+ and outside samples rejected); NC/SA of parents must carry over.",
+   "api": "https://ccmixter.org/api/query"
+  },
+  "nava": {
+   "name": "NAVA sketches",
+   "prefix": "nv",
+   "mode": "self",
+   "offline": true,
+   "why": "Original NAVA generative sketches, synthesised in the browser by nava-music (no audio files)."
+  },
+  "soundcloud": {
+   "name": "SoundCloud",
+   "mode": "none"
+  },
+  "pixabay": {
+   "name": "Pixabay",
+   "mode": "none"
+  },
+  "udio": {
+   "name": "Udio",
+   "mode": "none"
+  },
+  "freesound": {
+   "name": "Freesound",
+   "mode": "none",
+   "why": "No bulk copying."
+  },
+  "wikimedia-classics": {
+   "name": "Wikimedia Commons classics (NAVA catalogue)",
+   "mode": "self",
+   "offline": true,
+   "why": "13 classics in nava-music js/data.js, played from upload.wikimedia.org; ingest copies them into this store first (catalogueId c01..c13) so they become same-origin."
+  }
+ },
+ "nonCommercialProject": true,
+ "ingest": {
+  "maxPerRun": 25,
+  "totalCap": 200,
+  "order": [
+   "wikimedia",
+   "internetarchive",
+   "incompetech",
+   "ccmixter"
+  ],
+  "note": "Daily cap per run; totalCap is the first batch. Raise totalCap (e.g. +200) to let growth continue at maxPerRun per day."
  }
 }

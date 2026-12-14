@@ -1,0 +1,47 @@
+# NAVA open-audio ingest: once a day, take up to 25 new open-licence tracks (first batch capped at 200 in
+# data/sources.json ingest.totalCap) from Wikimedia Commons, the Internet Archive (netlabels, etree, opensource_audio),
+# Incompetech and ccMixter, gated by data/sources.json + data/blocklist.json. Non-ND tracks are transcoded to 64 kbps
+# MP3; ND tracks are byte-for-byte copies. Files go to this repo's Release ingest-N, records to data/ingest.json.
+# Then deploy.yml republishes the shard(s). Never touches nava-music.
+name: Ingest open audio
+on:
+  schedule:
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Max tracks this run (default 25)"
+        required: false
+        default: "25"
+permissions:
+  contents: write   # commit data/ingest.json + data/ingest-state.json, create Release ingest-N and upload files
+  actions: write    # dispatch deploy.yml afterwards
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && ffmpeg -version | head -1
+      - name: Ingest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INGEST_MAX_PER_RUN: ${{ github.event.inputs.max || '25' }}
+        run: python3 tools/ingest.py
+      - name: Commit records
+        run: |
+          git config user.name "nava-ingest[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ingest.json data/ingest-state.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          n=$(python3 -c "import json;print(len(json.load(open('data/ingest.json'))['tracks']))")
+          git commit -q -m "ingest: ${n} open-licence tracks on record"
+          git push -q origin HEAD:main
+      - name: Redeploy the audio shard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main || echo "::warning::could not dispatch deploy.yml (it also runs every 6 h)"
