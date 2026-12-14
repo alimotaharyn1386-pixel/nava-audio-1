@@ -1,0 +1,8 @@
+{
+ "note": "Never ingest or serve these. tracks/files: exact ids or file names (takedowns). artistPatterns/textPatterns: case-insensitive regular expressions matched against artist, title, album and description. Persian-script text is rejected too (the copyrighted Persian catalogue is out of scope for open ingestion).",
+ "tracks": [],
+ "files": [],
+ "artistPatterns": ["shajarian", "شجریان", "googoosh", "گوگوش", "dariush|dariosh|داریوش", "\\bebi\\b|ابی", "hayedeh|هایده", "mahasti|مهستی", "moein|معین", "nazeri|ناظری", "eftekhari|افتخاری", "golpayegani|گلپایگانی", "banan\\b|بنان", "marzieh|مرضیه", "viguen|ویگن", "sattar\\b|ستار", "kalhor|کلهر", "alizadeh|علیزاده", "meshkatian|مشکاتیان", "lotfi\\b|لطفی", "yeganeh|یگانه", "chavoshi|چاوشی", "ghomayshi|قمیشی", "aghili|عقیلی", "hichkas|هیچکس", "\\byas\\b", "homayoun|همایون", "shahram|شهرام", "sirvan|سیروان", "\\bandy\\b", "kourosh yaghmaei|kourosh yaghmaee|یغمایی", "fereydoun farrokhzad|فرخزاد", "\\bpooran\\b|پوران", "delkash|دلکش", "\\bvigen\\b", "aref\\b|عارف"],
+ "textPatterns": ["persian|farsi|iranian|\\biran\\b|tehran", "full album|discography|greatest hits|\\bost\\b|soundtrack|\\bvevo\\b|official (audio|video)|320 ?kbps|\\bcover of\\b|karaoke|audiobook|librivox|podcast|sermon|lecture|interview|radio show"],
+ "scripts": ["\\u0600-\\u06FF", "\\u0750-\\u077F", "\\uFB50-\\uFDFF", "\\uFE70-\\uFEFF"]
+}

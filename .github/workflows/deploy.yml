@@ -1,0 +1,46 @@
+# NAVA audio shard: every 6 hours (30 minutes after the catalogue bot on nava-music, cron 17 */6), after ingest.yml, and on demand,
+# copy the mirrored open-licence audio (nava-music Releases + ingested tracks in nava-audio-1 Releases) and publish it on GitHub Pages,
+# so the NAVA player can load it from the same origin (EQ, visualiser and offline save work).
+# No audio is committed to git; the files live only in the Pages deployment.
+name: Deploy audio shard
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download mirrored audio from nava-music Releases
+        env:
+          GH_TOKEN: ${{ github.token }}   # only raises the API rate limit; the releases are public
+          SHARD_BUDGET_MB: "950"
+        run: python3 tools/build_shard.py
+      - name: Size check
+        run: |
+          du -sb site | awk '{ printf "site size: %.1f MB\n", $1/1048576; if ($1 > 1000*1048576) { print "::error::site over 1000 MB"; exit 1 } }'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000   # ms; a ~950 MB site takes longer than the 10-minute default
