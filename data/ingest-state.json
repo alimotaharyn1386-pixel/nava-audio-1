@@ -1,0 +1,90 @@
+{
+ "sources": {
+  "wikimedia": {
+   "seedsDone": [
+    "c01",
+    "c02",
+    "c03",
+    "c04",
+    "c05"
+   ]
+  },
+  "internetarchive": {
+   "netlabels": {
+    "items": [
+     "NS050",
+     "badpanda018"
+    ]
+   },
+   "etree": {
+    "items": [
+     "TM1988-09-23",
+     "Hairy_Larry.The_Gift"
+    ]
+   },
+   "opensource_audio": {
+    "items": [
+     "geometry_dash_1.9",
+     "rall_hrp",
+     "now3rd_920",
+     "Macroform2011",
+     "TheSoundOfTheRosary",
+     "rall_ccb",
+     "as-2-39-ia",
+     "1MD20052020",
+     "hcpb_rallapps",
+     "OSC74Dexxed"
+    ]
+   }
+  },
+  "incompetech": {
+   "done": [
+    "USUAN1100894",
+    "USUAN2600004",
+    "USUAN2500002",
+    "USUAN2500003",
+    "USUAN2500001"
+   ]
+  },
+  "ccmixter": {}
+ },
+ "rejected": {
+  "ia-geometry_dash_1.9": "community upload without creator/title",
+  "ia-rall_hrp": "community upload without creator/title",
+  "ia-now3rd_920": "community upload without creator/title",
+  "im-wood-and-metal-and-water": "duration 2916 s outside 30-900 s",
+  "ccm-430": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed",
+  "ccm-16474": "remix parent not returned by the API",
+  "ia-TheSoundOfTheRosary--GloriousMysteries": "duration 1201 s outside 30-900 s",
+  "ia-TheSoundOfTheRosary--JoyfulMysteries": "duration 1190 s outside 30-900 s",
+  "ia-rall_ccb": "community upload without creator/title",
+  "ia-as-2-39-ia--AS2_39_IA": "blocklist: text pattern",
+  "ia-1MD20052020": "community upload without creator/title",
+  "ia-hcpb_rallapps": "community upload without creator/title",
+  "ccm-22043": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed"
+ },
+ "runs": [
+  {
+   "at": "2026-12-14T07:14:40Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 4,
+    "internetarchive/etree": 4,
+    "internetarchive/opensource_audio": 4,
+    "incompetech": 4,
+    "ccmixter": 4
+   },
+   "rejected": {
+    "internetarchive:community upload without creator/title": 6,
+    "incompetech:duration 2916 s outside 30-900 s": 1,
+    "ccmixter:licence 'http://creativecommons.org/licenses/nc-sampling+/1.": 2,
+    "ccmixter:remix parent not returned by the API": 1,
+    "internetarchive:duration 1201 s outside 30-900 s": 1,
+    "internetarchive:duration 1190 s outside 30-900 s": 1,
+    "internetarchive:blocklist: text pattern": 1
+   },
+   "looked": 38
+  }
+ ]
+}
