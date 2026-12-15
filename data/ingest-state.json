@@ -6,20 +6,30 @@
     "c02",
     "c03",
     "c04",
-    "c05"
+    "c05",
+    "c06",
+    "c07",
+    "c08",
+    "c09",
+    "c10"
    ]
   },
   "internetarchive": {
    "netlabels": {
     "items": [
      "NS050",
-     "badpanda018"
+     "badpanda018",
+     "DWK123",
+     "2014-02-12Bigwords",
+     "freemusiccharts.songs2011"
     ]
    },
    "etree": {
     "items": [
      "TM1988-09-23",
-     "Hairy_Larry.The_Gift"
+     "Hairy_Larry.The_Gift",
+     "deadco2025-04-26",
+     "deadco2025-04-25.Sir_Chu"
     ]
    },
    "opensource_audio": {
@@ -33,7 +43,20 @@
      "as-2-39-ia",
      "1MD20052020",
      "hcpb_rallapps",
-     "OSC74Dexxed"
+     "OSC74Dexxed",
+     "slack_sfx",
+     "abdelbasit_931",
+     "dangdutkoplomonataterbaru2017",
+     "Kirtans",
+     "HindiBhajans-collection",
+     "sudarsih07_gmail_Fn10",
+     "cc-komercyjne",
+     "mystic-evening",
+     "alquranislami",
+     "rall_cc",
+     "Nonstop_201805",
+     "02VashawnMitchellNobodyGreater",
+     "HindiSongsfamous-instrumental"
     ]
    }
   },
@@ -43,7 +66,11 @@
     "USUAN2600004",
     "USUAN2500002",
     "USUAN2500003",
-    "USUAN2500001"
+    "USUAN2500001",
+    "USUAN2400001",
+    "USUAN2300012",
+    "USUAN2300011",
+    "USUAN2300010"
    ]
   },
   "ccmixter": {}
@@ -61,7 +88,24 @@
   "ia-as-2-39-ia--AS2_39_IA": "blocklist: text pattern",
   "ia-1MD20052020": "community upload without creator/title",
   "ia-hcpb_rallapps": "community upload without creator/title",
-  "ccm-22043": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed"
+  "ccm-22043": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed",
+  "ia-slack_sfx": "community upload without creator/title",
+  "ia-abdelbasit_931--1": "blocklist: Persian/Arabic script",
+  "ia-abdelbasit_931--10": "blocklist: Persian/Arabic script",
+  "ia-dangdutkoplomonataterbaru2017": "community upload without creator/title",
+  "ia-Kirtans": "community upload without creator/title",
+  "ia-HindiBhajans-collection": "community upload without creator/title",
+  "ia-sudarsih07_gmail_Fn10": "community upload without creator/title",
+  "ia-cc-komercyjne": "community upload without creator/title",
+  "ia-mystic-evening--20071225a": "duration 1921 s outside 30-900 s",
+  "ia-mystic-evening--20071225b": "duration 1894 s outside 30-900 s",
+  "ia-alquranislami": "community upload without creator/title",
+  "ia-rall_cc": "community upload without creator/title",
+  "ia-Nonstop_201805": "community upload without creator/title",
+  "ccm-17241": "remix parent not returned by the API",
+  "ia-2014-02-12Bigwords--Reading1Volume6": "blocklist: text pattern",
+  "ia-2014-02-12Bigwords--Reading2Volume3": "blocklist: text pattern",
+  "ccm-23570": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed"
  },
  "runs": [
   {
@@ -85,6 +129,28 @@
     "internetarchive:blocklist: text pattern": 1
    },
    "looked": 38
+  },
+  {
+   "at": "2026-12-15T23:43:17Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 4,
+    "internetarchive/etree": 4,
+    "internetarchive/opensource_audio": 4,
+    "incompetech": 4,
+    "ccmixter": 4
+   },
+   "rejected": {
+    "internetarchive:community upload without creator/title": 9,
+    "internetarchive:blocklist: Persian/Arabic script": 2,
+    "internetarchive:duration 1921 s outside 30-900 s": 1,
+    "internetarchive:duration 1894 s outside 30-900 s": 1,
+    "ccmixter:remix parent not returned by the API": 1,
+    "internetarchive:blocklist: text pattern": 2,
+    "ccmixter:licence 'http://creativecommons.org/licenses/nc-sampling+/1.": 1
+   },
+   "looked": 49
   }
  ]
 }
