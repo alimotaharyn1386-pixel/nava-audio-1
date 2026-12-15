@@ -1,5 +1,8 @@
 # NAVA audio store: ingestion design
 
+Update (2026-12-16): Pages is live on both repos. Shards now use a sticky allocator (`data/allocation.json`,
+`build_shard.py --allocate`) with one spare shard kept ready and auto-created via `NAVA_SHARD_TOKEN`; see README.
+
 Status (2026-12-14): repos nava-audio-1/-2 exist; `ingest.yml` + `tools/ingest.py` are live in nava-audio-1.
 GitHub Pages is NOT enabled yet on either repo (the token cannot enable it: `POST /pages` needs Pages write), so
 `deploy.yml` builds the shard but cannot publish it until Pages is switched on (Settings -> Pages -> Source: GitHub Actions).

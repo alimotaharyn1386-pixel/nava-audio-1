@@ -2,28 +2,45 @@
 # copy the mirrored open-licence audio (nava-music Releases + ingested tracks in nava-audio-1 Releases) and publish it on GitHub Pages,
 # so the NAVA player can load it from the same origin (EQ, visualiser and offline save work).
 # No audio is committed to git; the files live only in the Pages deployment.
+# Same file in every shard repo. In nava-audio-1 only, it first updates the sticky track -> shard allocation
+# (data/allocation.json, committed), keeps one empty spare shard ready (creates nava-audio-<active+1> with the
+# NAVA_SHARD_TOKEN secret, else asks for it in a nava-music issue) and publishes the combined index shards.json.
 name: Deploy audio shard
 on:
   schedule:
     - cron: "47 */6 * * *"
   workflow_dispatch: {}
 permissions:
-  contents: read
+  contents: write   # nava-audio-1: commit data/allocation.json (other shards only read)
   pages: write
   id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
+env:
+  SHARD_BUDGET_MB: "950"
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Download mirrored audio from nava-music Releases
+      - name: Allocate tracks to shards and keep a spare shard (nava-audio-1 only)
+        if: endsWith(github.repository, '/nava-audio-1')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAVA_SHARD_TOKEN: ${{ secrets.NAVA_SHARD_TOKEN }}
+        run: |
+          python3 tools/build_shard.py --allocate --ensure-spare
+          git config user.name "nava-allocator[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/allocation.json
+          if git diff --cached --quiet; then echo "allocation unchanged"; exit 0; fi
+          git commit -q -m "allocate: $(python3 -c "import json;a=json.load(open('data/allocation.json'));print(len(a['tracks']),'tracks, active shard',a['active'],'spare',a['spare'])")"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Download this shard's audio
         env:
           GH_TOKEN: ${{ github.token }}   # only raises the API rate limit; the releases are public
-          SHARD_BUDGET_MB: "950"
         run: python3 tools/build_shard.py
       - name: Size check
         run: |

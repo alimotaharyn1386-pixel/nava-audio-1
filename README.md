@@ -26,9 +26,17 @@ attribution record in [`data/ingest.json`](data/ingest.json); the files are stor
 **How it updates.** `.github/workflows/deploy.yml` runs every 6 hours (`47 */6 * * *`, after the NAVA catalogue bot)
 and on demand. `tools/build_shard.py` reads NAVA's catalogue, takes the mirrored files in catalogue order up to
 950 MB, downloads them from the Releases, verifies size and SHA-256, and deploys them to GitHub Pages together with
-`manifest.json` (file → id, size, sha256, Releases URL). No audio is committed to git. Files that do not fit are
-listed under `overflow` in the manifest with the shard they belong to; a future `nava-audio-2` (same files, repo name
-ending in 2) serves them.
+`manifest.json` (file → id, size, sha256, Releases URL). No audio is committed to git. Which shard serves a track is decided once, in nava-audio-1, by `tools/build_shard.py --allocate` and kept in
+[`data/allocation.json`](data/allocation.json) (sticky: a track never moves; new tracks fill the active shard up
+to 950 MB, then spill into the next). One empty spare shard is always kept ready; when the spare starts being used,
+the workflow creates `nava-audio-<N+1>` with Pages (needs the `NAVA_SHARD_TOKEN` secret, see below) or opens
+"Audio shard N+1 needed" on nava-music. The combined index **https://alimotaharyn1386-pixel.github.io/nava-audio-1/shards.json**
+(track id → shard base URL and file name) is regenerated on every deploy of this repo.
+
+**`NAVA_SHARD_TOKEN` (optional secret, this repo).** A fine-grained token with, on all repositories: Administration,
+Contents, Workflows, Pages and Actions read/write, plus Issues write on nava-music. Without it the allocator still
+works; only the creation of the next spare repo falls back to an issue (opened by nava-music's
+`audio-shard-watch.yml` from `shards.json` `needsRepo`).
 
 **Licences and attribution.** Every file keeps the licence it was published under. Title, artist, licence and a
 link to the original page are shown in NAVA (About → Credits) and stored in
