@@ -11,7 +11,10 @@
     "c07",
     "c08",
     "c09",
-    "c10"
+    "c10",
+    "c11",
+    "c12",
+    "c13"
    ]
   },
   "internetarchive": {
@@ -21,7 +24,10 @@
      "badpanda018",
      "DWK123",
      "2014-02-12Bigwords",
-     "freemusiccharts.songs2011"
+     "freemusiccharts.songs2011",
+     "DWK031",
+     "MIXG032",
+     "Vkrsnl038MirandaShvangiradzeTalkToMeEp"
     ]
    },
    "etree": {
@@ -29,7 +35,10 @@
      "TM1988-09-23",
      "Hairy_Larry.The_Gift",
      "deadco2025-04-26",
-     "deadco2025-04-25.Sir_Chu"
+     "deadco2025-04-25.Sir_Chu",
+     "kglw2024-08-16.mysteryjackofficial",
+     "kglw2023-03-03.fob.schoeps.mk41v.vms02ib.9624.flac",
+     "kglw2023-06-03.AT853"
     ]
    },
    "opensource_audio": {
@@ -56,7 +65,18 @@
      "rall_cc",
      "Nonstop_201805",
      "02VashawnMitchellNobodyGreater",
-     "HindiSongsfamous-instrumental"
+     "HindiSongsfamous-instrumental",
+     "100-Best--Speeches",
+     "NOFINASIAYIHAAGHHHHA",
+     "RajivDixitAudioLecturesConvertInHindiTextSoftCopy",
+     "HindiBhajans-anoopJalotaJi",
+     "MowataaMalik",
+     "ItjeTrisnawatiNonstop",
+     "prega",
+     "mythium",
+     "yukselis_zip",
+     "agungdrajatwibawa_gmail_Aas",
+     "TesLagu_421"
     ]
    }
   },
@@ -70,7 +90,12 @@
     "USUAN2400001",
     "USUAN2300012",
     "USUAN2300011",
-    "USUAN2300010"
+    "USUAN2300010",
+    "USUAN2300009",
+    "USUAN2300008",
+    "USUAN2300007",
+    "USUAN2300006",
+    "USUAN2300005"
    ]
   },
   "ccmixter": {}
@@ -105,7 +130,19 @@
   "ccm-17241": "remix parent not returned by the API",
   "ia-2014-02-12Bigwords--Reading1Volume6": "blocklist: text pattern",
   "ia-2014-02-12Bigwords--Reading2Volume3": "blocklist: text pattern",
-  "ccm-23570": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed"
+  "ccm-23570": "licence 'http://creativecommons.org/licenses/nc-sampling+/1.0/' not allowed",
+  "ia-100-Best--Speeches": "community upload without creator/title",
+  "ia-kglw2023-03-03.fob.schoeps.mk41v.vms02ib.9624.flac--kglw2023-03-03_fob_mk41v_96k_01": "duration 15 s outside 30-900 s",
+  "ia-RajivDixitAudioLecturesConvertInHindiTextSoftCopy--001AitihasikBhulein1": "blocklist: text pattern",
+  "ia-RajivDixitAudioLecturesConvertInHindiTextSoftCopy--001AitihasikBhulein2": "blocklist: text pattern",
+  "ia-HindiBhajans-anoopJalotaJi": "community upload without creator/title",
+  "ia-MowataaMalik--al_mowataa_001": "blocklist: Persian/Arabic script",
+  "ia-MowataaMalik--al_mowataa_002": "blocklist: Persian/Arabic script",
+  "ia-ItjeTrisnawatiNonstop": "community upload without creator/title",
+  "ia-prega": "community upload without creator/title",
+  "ia-yukselis_zip": "community upload without creator/title",
+  "ia-agungdrajatwibawa_gmail_Aas--caknundangamelankiyaikanjeng": "duration 3717 s outside 30-900 s",
+  "ia-agungdrajatwibawa_gmail_Aas--cengzamzamfullsholawat": "duration 2457 s outside 30-900 s"
  },
  "runs": [
   {
@@ -151,6 +188,26 @@
     "ccmixter:licence 'http://creativecommons.org/licenses/nc-sampling+/1.": 1
    },
    "looked": 49
+  },
+  {
+   "at": "2026-12-16T14:46:37Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 5,
+    "internetarchive/etree": 5,
+    "internetarchive/opensource_audio": 5,
+    "incompetech": 5
+   },
+   "rejected": {
+    "internetarchive:community upload without creator/title": 5,
+    "internetarchive:duration 15 s outside 30-900 s": 1,
+    "internetarchive:blocklist: text pattern": 2,
+    "internetarchive:blocklist: Persian/Arabic script": 2,
+    "internetarchive:duration 3717 s outside 30-900 s": 1,
+    "internetarchive:duration 2457 s outside 30-900 s": 1
+   },
+   "looked": 37
   }
  ]
 }
