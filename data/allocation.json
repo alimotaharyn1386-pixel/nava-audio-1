@@ -8,8 +8,8 @@
    "n": 1,
    "repo": "alimotaharyn1386-pixel/nava-audio-1",
    "base": "https://alimotaharyn1386-pixel.github.io/nava-audio-1/",
-   "count": 261,
-   "bytes": 841198854,
+   "count": 285,
+   "bytes": 939849221,
    "state": "active"
   },
   {
@@ -1327,6 +1327,126 @@
    "shard": 1,
    "file": "wc-80415.mp3",
    "size": 1723510
+  },
+  "wc-81855": {
+   "shard": 1,
+   "file": "wc-81855.mp3",
+   "size": 1374475
+  },
+  "ia-DWK031--Aydio_-_01_-_Track": {
+   "shard": 1,
+   "file": "ia-DWK031--Aydio_-_01_-_Track.mp3",
+   "size": 15110246
+  },
+  "ia-kglw2024-08-16.mysteryjackofficial--01_Intro": {
+   "shard": 1,
+   "file": "ia-kglw2024-08-16.mysteryjackofficial--01_Intro.mp3",
+   "size": 1241419
+  },
+  "ia-NOFINASIAYIHAAGHHHHA--DJ_AKU_SUKA_BODI_MAMA_MUDA__SLOW": {
+   "shard": 1,
+   "file": "ia-NOFINASIAYIHAAGHHHHA--DJ_AKU_SUKA_BODI_MAMA_MUDA__SLOW.mp3",
+   "size": 3111166
+  },
+  "im-galactic-rap": {
+   "shard": 1,
+   "file": "im-galactic-rap.mp3",
+   "size": 1137286
+  },
+  "wc-73127893": {
+   "shard": 1,
+   "file": "wc-73127893.mp3",
+   "size": 1285054
+  },
+  "ia-DWK031--Aydio_-_02_-_Deltitnu": {
+   "shard": 1,
+   "file": "ia-DWK031--Aydio_-_02_-_Deltitnu.mp3",
+   "size": 11274428
+  },
+  "ia-kglw2024-08-16.mysteryjackofficial--02_Field_Of_Vision": {
+   "shard": 1,
+   "file": "ia-kglw2024-08-16.mysteryjackofficial--02_Field_Of_Vision.mp3",
+   "size": 5696839
+  },
+  "ia-NOFINASIAYIHAAGHHHHA--DJ_Adek_Berjilbab_Ungu_V2_Melodi_Santai_Full_Bass_Remix_Lagu_Viral_Tik_Tok_Terbaru": {
+   "shard": 1,
+   "file": "ia-NOFINASIAYIHAAGHHHHA--DJ_Adek_Berjilbab_Ungu_V2_Melodi_Santai_Full_Bass_Remix_Lagu_Viral_Tik_Tok_Terbaru.mp3",
+   "size": 5578897
+  },
+  "im-equatorial-complex": {
+   "shard": 1,
+   "file": "im-equatorial-complex.mp3",
+   "size": 1921389
+  },
+  "wc-45106027": {
+   "shard": 1,
+   "file": "wc-45106027.mp3",
+   "size": 1178724
+  },
+  "ia-MIXG032--01_Zipp_-_Pour_Quoi_Royale": {
+   "shard": 1,
+   "file": "ia-MIXG032--01_Zipp_-_Pour_Quoi_Royale.mp3",
+   "size": 1400198
+  },
+  "ia-kglw2023-03-03.fob.schoeps.mk41v.vms02ib.9624.flac--kglw2023-03-03_fob_mk41v_96k_02": {
+   "shard": 1,
+   "file": "ia-kglw2023-03-03.fob.schoeps.mk41v.vms02ib.9624.flac--kglw2023-03-03_fob_mk41v_96k_02.mp3",
+   "size": 1462059
+  },
+  "ia-mythium--AC_ATI": {
+   "shard": 1,
+   "file": "ia-mythium--AC_ATI.mp3",
+   "size": 3376145
+  },
+  "im-cloud-dancer": {
+   "shard": 1,
+   "file": "im-cloud-dancer.mp3",
+   "size": 1759836
+  },
+  "wc-154002185": {
+   "shard": 1,
+   "file": "wc-154002185.mp3",
+   "size": 741319
+  },
+  "ia-MIXG032--02_Dog_On_Springs_-_Footloose_feat_Paul_Whiteman": {
+   "shard": 1,
+   "file": "ia-MIXG032--02_Dog_On_Springs_-_Footloose_feat_Paul_Whiteman.mp3",
+   "size": 772891
+  },
+  "ia-kglw2023-06-03.AT853--kglw202301": {
+   "shard": 1,
+   "file": "ia-kglw2023-06-03.AT853--kglw202301.mp3",
+   "size": 3053228
+  },
+  "ia-mythium--AC_ATKMTake_1": {
+   "shard": 1,
+   "file": "ia-mythium--AC_ATKMTake_1.mp3",
+   "size": 6887010
+  },
+  "im-brain-dance": {
+   "shard": 1,
+   "file": "im-brain-dance.mp3",
+   "size": 1720128
+  },
+  "wc-154002187": {
+   "shard": 1,
+   "file": "wc-154002187.mp3",
+   "size": 873119
+  },
+  "ia-Vkrsnl038MirandaShvangiradzeTalkToMeEp--1RainyThoughts": {
+   "shard": 1,
+   "file": "ia-Vkrsnl038MirandaShvangiradzeTalkToMeEp--1RainyThoughts.mp3",
+   "size": 6831754
+  },
+  "ia-kglw2023-06-03.AT853--kglw202302": {
+   "shard": 1,
+   "file": "ia-kglw2023-06-03.AT853--kglw202302.mp3",
+   "size": 17572763
+  },
+  "im-vibing-over-venus": {
+   "shard": 1,
+   "file": "im-vibing-over-venus.mp3",
+   "size": 3289994
   }
  },
  "retired": {}
