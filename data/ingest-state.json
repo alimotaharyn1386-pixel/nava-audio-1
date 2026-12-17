@@ -27,7 +27,10 @@
      "freemusiccharts.songs2011",
      "DWK031",
      "MIXG032",
-     "Vkrsnl038MirandaShvangiradzeTalkToMeEp"
+     "Vkrsnl038MirandaShvangiradzeTalkToMeEp",
+     "csr049",
+     "freemusiccharts.songs2010",
+     "dystopiaq029"
     ]
    },
    "etree": {
@@ -38,7 +41,11 @@
      "deadco2025-04-25.Sir_Chu",
      "kglw2024-08-16.mysteryjackofficial",
      "kglw2023-03-03.fob.schoeps.mk41v.vms02ib.9624.flac",
-     "kglw2023-06-03.AT853"
+     "kglw2023-06-03.AT853",
+     "jm2019-04-05",
+     "Maroon5-M5-MakesMeWonder-VevoSummerset2010-07-01",
+     "MattGetsBlue",
+     "tsp2022-11-19.aud1"
     ]
    },
    "opensource_audio": {
@@ -76,7 +83,23 @@
      "mythium",
      "yukselis_zip",
      "agungdrajatwibawa_gmail_Aas",
-     "TesLagu_421"
+     "TesLagu_421",
+     "Bhajans-Uma",
+     "CcMusicForCommercialUse",
+     "newpalapapopuler2017",
+     "MuftiMenk",
+     "osalij",
+     "JazzSelection",
+     "hklifeguard",
+     "BestOfIgboMusic",
+     "AuthorJamesPierpontAdaptedbyNatalieBrownJeremyRwakaaraJingleBells",
+     "bfnsplusue-webfiles",
+     "rall_sad",
+     "AlMuQorrobin",
+     "EdadMedia_201510",
+     "2013.05.21przysiega",
+     "KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA",
+     "ross_rainey-good_taste_is_timeless"
     ]
    }
   },
@@ -95,7 +118,12 @@
     "USUAN2300008",
     "USUAN2300007",
     "USUAN2300006",
-    "USUAN2300005"
+    "USUAN2300005",
+    "USUAN2300004",
+    "USUAN2300003",
+    "USUAN2300002",
+    "USUAN2300001",
+    "USUAN2300000"
    ]
   },
   "ccmixter": {}
@@ -142,7 +170,25 @@
   "ia-prega": "community upload without creator/title",
   "ia-yukselis_zip": "community upload without creator/title",
   "ia-agungdrajatwibawa_gmail_Aas--caknundangamelankiyaikanjeng": "duration 3717 s outside 30-900 s",
-  "ia-agungdrajatwibawa_gmail_Aas--cengzamzamfullsholawat": "duration 2457 s outside 30-900 s"
+  "ia-agungdrajatwibawa_gmail_Aas--cengzamzamfullsholawat": "duration 2457 s outside 30-900 s",
+  "ia-Bhajans-Uma": "community upload without creator/title",
+  "ia-CcMusicForCommercialUse": "community upload without creator/title",
+  "ia-newpalapapopuler2017": "community upload without creator/title",
+  "ia-MuftiMenk--MuftiMenk-11.11.11": "blocklist: text pattern",
+  "ia-MuftiMenk--MuftiMenk-AChallengeForTheYouth": "blocklist: text pattern",
+  "ia-osalij": "community upload without creator/title",
+  "ia-Maroon5-M5-MakesMeWonder-VevoSummerset2010-07-01": "no usable audio file",
+  "ia-hklifeguard--wym_2011-11-10_1_dd87": "duration 1687 s outside 30-900 s",
+  "ia-hklifeguard--wym_2011-11-10_2_bd33": "duration 1599 s outside 30-900 s",
+  "ia-BestOfIgboMusic--01_Ifeoma": "duration 1384 s outside 30-900 s",
+  "ia-bfnsplusue-webfiles--Examples_ExampleCharAudioFile": "duration 1 s outside 30-900 s",
+  "ia-rall_sad": "community upload without creator/title",
+  "ia-AlMuQorrobin--AhlanWaSahlan_Rohim": "duration 1735 s outside 30-900 s",
+  "ia-AlMuQorrobin--AhmadYaHabibi_Ali": "duration 1364 s outside 30-900 s",
+  "ia-EdadMedia_201510": "community upload without creator/title",
+  "ia-2013.05.21przysiega": "community upload without creator/title",
+  "ia-KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA--_02_Mengenal_Kesesatan_Syiah_dari_Kitab_Mereka_-_Ustadz_Abdul_Somad_Lc._MA": "duration 1317 s outside 30-900 s",
+  "ia-KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA--3_Tiga_Yang_Membinasakan_-_Ustadz_Abdul_Somad_Lc._MA": "duration 3346 s outside 30-900 s"
  },
  "runs": [
   {
@@ -208,6 +254,31 @@
     "internetarchive:duration 2457 s outside 30-900 s": 1
    },
    "looked": 37
+  },
+  {
+   "at": "2026-12-17T10:24:29Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 5,
+    "internetarchive/etree": 5,
+    "internetarchive/opensource_audio": 5,
+    "incompetech": 5
+   },
+   "rejected": {
+    "internetarchive:community upload without creator/title": 7,
+    "internetarchive:blocklist: text pattern": 2,
+    "internetarchive:no usable audio file": 1,
+    "internetarchive:duration 1687 s outside 30-900 s": 1,
+    "internetarchive:duration 1599 s outside 30-900 s": 1,
+    "internetarchive:duration 1384 s outside 30-900 s": 1,
+    "internetarchive:duration 1 s outside 30-900 s": 1,
+    "internetarchive:duration 1735 s outside 30-900 s": 1,
+    "internetarchive:duration 1364 s outside 30-900 s": 1,
+    "internetarchive:duration 1317 s outside 30-900 s": 1,
+    "internetarchive:duration 3346 s outside 30-900 s": 1
+   },
+   "looked": 45
   }
  ]
 }
