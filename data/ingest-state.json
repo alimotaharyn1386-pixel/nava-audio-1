@@ -30,7 +30,11 @@
      "Vkrsnl038MirandaShvangiradzeTalkToMeEp",
      "csr049",
      "freemusiccharts.songs2010",
-     "dystopiaq029"
+     "dystopiaq029",
+     "stqk011",
+     "kzz002",
+     "badpanda049",
+     "001netlabel-jazz-01-recorcholis"
     ]
    },
    "etree": {
@@ -45,7 +49,10 @@
      "jm2019-04-05",
      "Maroon5-M5-MakesMeWonder-VevoSummerset2010-07-01",
      "MattGetsBlue",
-     "tsp2022-11-19.aud1"
+     "tsp2022-11-19.aud1",
+     "sartr2025-11-06.mtx.lynch.selleseth.flac24",
+     "NTL2023-09-26",
+     "hunting_buffalo"
     ]
    },
    "opensource_audio": {
@@ -99,8 +106,18 @@
      "EdadMedia_201510",
      "2013.05.21przysiega",
      "KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA",
-     "ross_rainey-good_taste_is_timeless"
-    ]
+     "ross_rainey-good_taste_is_timeless",
+     "CcMusicForNon-commercialUse",
+     "TozsamoscMezczyznyiKobiety",
+     "ahmedokshan1999_gmail_999",
+     "xpiotr",
+     "heartOfABrokenSoul",
+     "CoToZnaczyMojaBylaZona",
+     "InVitroAborcja",
+     "dj-falling-dj-desa-slow-remix-full-bass_202004",
+     "HindiBhajansMp3-meeraKrishnaBhajan"
+    ],
+    "page": 2
    }
   },
   "incompetech": {
@@ -123,7 +140,12 @@
     "USUAN2300003",
     "USUAN2300002",
     "USUAN2300001",
-    "USUAN2300000"
+    "USUAN2300000",
+    "USUAN2200005",
+    "USUAN2200003",
+    "USUAN2200004",
+    "USUAN2200002",
+    "USUAN2200001"
    ]
   },
   "ccmixter": {}
@@ -188,7 +210,17 @@
   "ia-EdadMedia_201510": "community upload without creator/title",
   "ia-2013.05.21przysiega": "community upload without creator/title",
   "ia-KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA--_02_Mengenal_Kesesatan_Syiah_dari_Kitab_Mereka_-_Ustadz_Abdul_Somad_Lc._MA": "duration 1317 s outside 30-900 s",
-  "ia-KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA--3_Tiga_Yang_Membinasakan_-_Ustadz_Abdul_Somad_Lc._MA": "duration 3346 s outside 30-900 s"
+  "ia-KajianIlmiahIslamFiqihShalatLengkapUstadzAbdulSomadLc.MA--3_Tiga_Yang_Membinasakan_-_Ustadz_Abdul_Somad_Lc._MA": "duration 3346 s outside 30-900 s",
+  "wc-30950306": "blocklist: text pattern",
+  "ia-stqk011--STQK011_01_-_Zero_Call_-_A-40": "blocklist: artist pattern",
+  "ia-stqk011--STQK011_02_-_Zero_Call_-_Battle_of_Young": "blocklist: artist pattern",
+  "ia-CcMusicForNon-commercialUse": "community upload without creator/title",
+  "ia-TozsamoscMezczyznyiKobiety": "community upload without creator/title",
+  "ia-ahmedokshan1999_gmail_999--999": "duration 24 s outside 30-900 s",
+  "ia-xpiotr": "community upload without creator/title",
+  "ia-CoToZnaczyMojaBylaZona": "community upload without creator/title",
+  "ia-InVitroAborcja": "community upload without creator/title",
+  "ia-dj-falling-dj-desa-slow-remix-full-bass_202004--DJ_BROKEN_ANGEL_DJ_LOVE_THE_WAY_YOU_LIE": "duration 1940 s outside 30-900 s"
  },
  "runs": [
   {
@@ -279,6 +311,25 @@
     "internetarchive:duration 3346 s outside 30-900 s": 1
    },
    "looked": 45
+  },
+  {
+   "at": "2026-12-18T09:59:00Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 5,
+    "internetarchive/etree": 5,
+    "internetarchive/opensource_audio": 5,
+    "incompetech": 5
+   },
+   "rejected": {
+    "wikimedia:blocklist: text pattern": 1,
+    "internetarchive:blocklist: artist pattern": 2,
+    "internetarchive:community upload without creator/title": 5,
+    "internetarchive:duration 24 s outside 30-900 s": 1,
+    "internetarchive:duration 1940 s outside 30-900 s": 1
+   },
+   "looked": 42
   }
  ]
 }
