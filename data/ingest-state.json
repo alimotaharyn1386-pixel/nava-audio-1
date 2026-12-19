@@ -34,7 +34,10 @@
      "stqk011",
      "kzz002",
      "badpanda049",
-     "001netlabel-jazz-01-recorcholis"
+     "001netlabel-jazz-01-recorcholis",
+     "badpanda074",
+     "HILIV003",
+     "mtk140"
     ]
    },
    "etree": {
@@ -52,7 +55,10 @@
      "tsp2022-11-19.aud1",
      "sartr2025-11-06.mtx.lynch.selleseth.flac24",
      "NTL2023-09-26",
-     "hunting_buffalo"
+     "hunting_buffalo",
+     "kjpsr2006-06-09.flac16",
+     "hairylarryformydad",
+     "danieldonato2023-10-31.dankski"
     ]
    },
    "opensource_audio": {
@@ -115,7 +121,23 @@
      "CoToZnaczyMojaBylaZona",
      "InVitroAborcja",
      "dj-falling-dj-desa-slow-remix-full-bass_202004",
-     "HindiBhajansMp3-meeraKrishnaBhajan"
+     "HindiBhajansMp3-meeraKrishnaBhajan",
+     "CinemAddicts",
+     "hist119_06_013108",
+     "cc-niekomercyjne-1",
+     "SilentRingtone",
+     "Ahouzar_",
+     "mm6882956_gmail_Mp3",
+     "NawaderGroup-1",
+     "eric-donaldson-freedom-street",
+     "VenAjahnChah",
+     "cc-komercyjne2",
+     "as-35-polymarket",
+     "ViewpointOnMormonism",
+     "gdgdgdgdgdgdg",
+     "discworld-audiobooks",
+     "campursarinirwana",
+     "DiomedesDiazAlvaroLopez_ConMuchoGusto"
     ],
     "page": 2
    }
@@ -145,7 +167,13 @@
     "USUAN2200003",
     "USUAN2200004",
     "USUAN2200002",
-    "USUAN2200001"
+    "USUAN2200001",
+    "USUAN2100031",
+    "USUAN2100030",
+    "USUAN2100029",
+    "USUAN2100024",
+    "USUAN2100023",
+    "USUAN2100025"
    ]
   },
   "ccmixter": {}
@@ -220,7 +248,25 @@
   "ia-xpiotr": "community upload without creator/title",
   "ia-CoToZnaczyMojaBylaZona": "community upload without creator/title",
   "ia-InVitroAborcja": "community upload without creator/title",
-  "ia-dj-falling-dj-desa-slow-remix-full-bass_202004--DJ_BROKEN_ANGEL_DJ_LOVE_THE_WAY_YOU_LIE": "duration 1940 s outside 30-900 s"
+  "ia-dj-falling-dj-desa-slow-remix-full-bass_202004--DJ_BROKEN_ANGEL_DJ_LOVE_THE_WAY_YOU_LIE": "duration 1940 s outside 30-900 s",
+  "ia-kjpsr2006-06-09.flac16--kjpsr2006-06-09d1t01": "duration 29 s outside 30-900 s",
+  "ia-CinemAddicts": "community upload without creator/title",
+  "ia-hist119_06_013108--hist119_06_013108": "duration 3183 s outside 30-900 s",
+  "ia-hist119_06_013108--hist119_07_020508": "duration 2861 s outside 30-900 s",
+  "ia-cc-niekomercyjne-1": "community upload without creator/title",
+  "ia-SilentRingtone": "licence 'http://creativecommons.org/licenses/publicdomain/' not allowed",
+  "ia-Ahouzar_": "community upload without creator/title",
+  "ia-mm6882956_gmail_Mp3--_mp3": "blocklist: Persian/Arabic script",
+  "ia-NawaderGroup-1": "licence 'http://creativecommons.org/licenses/publicdomain/' not allowed",
+  "ia-eric-donaldson-freedom-street": "community upload without creator/title",
+  "ia-VenAjahnChah--LP_Chah01": "duration 2624 s outside 30-900 s",
+  "ia-VenAjahnChah--LP_Chah02": "duration 3275 s outside 30-900 s",
+  "ia-cc-komercyjne2": "community upload without creator/title",
+  "ia-as-35-polymarket--AS_35_POLYMARKET": "blocklist: text pattern",
+  "im-ethereal-relaxation": "duration 1686 s outside 30-900 s",
+  "ia-gdgdgdgdgdgdg": "community upload without creator/title",
+  "ia-discworld-audiobooks--01-ColourOfMagic": "blocklist: text pattern",
+  "ia-discworld-audiobooks--02-TheLightFantastic": "blocklist: text pattern"
  },
  "runs": [
   {
@@ -330,6 +376,30 @@
     "internetarchive:duration 1940 s outside 30-900 s": 1
    },
    "looked": 42
+  },
+  {
+   "at": "2026-12-19T09:35:40Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 5,
+    "internetarchive/etree": 5,
+    "internetarchive/opensource_audio": 5,
+    "incompetech": 5
+   },
+   "rejected": {
+    "internetarchive:duration 29 s outside 30-900 s": 1,
+    "internetarchive:community upload without creator/title": 6,
+    "internetarchive:duration 3183 s outside 30-900 s": 1,
+    "internetarchive:duration 2861 s outside 30-900 s": 1,
+    "internetarchive:licence 'http://creativecommons.org/licenses/publicdomain/' ": 2,
+    "internetarchive:blocklist: Persian/Arabic script": 1,
+    "internetarchive:duration 2624 s outside 30-900 s": 1,
+    "internetarchive:duration 3275 s outside 30-900 s": 1,
+    "internetarchive:blocklist: text pattern": 3,
+    "incompetech:duration 1686 s outside 30-900 s": 1
+   },
+   "looked": 56
   }
  ]
 }
