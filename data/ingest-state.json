@@ -37,7 +37,11 @@
      "001netlabel-jazz-01-recorcholis",
      "badpanda074",
      "HILIV003",
-     "mtk140"
+     "mtk140",
+     "freemusiccharts2012.01",
+     "DWK149",
+     "badpanda089",
+     "ca015_va_cs"
     ]
    },
    "etree": {
@@ -58,7 +62,10 @@
      "hunting_buffalo",
      "kjpsr2006-06-09.flac16",
      "hairylarryformydad",
-     "danieldonato2023-10-31.dankski"
+     "danieldonato2023-10-31.dankski",
+     "Hairy_Larry.I_Will_Follow_You",
+     "lil_sonny_boy_hisself",
+     "kglw2024-08-17.mysteryjackofficial"
     ]
    },
    "opensource_audio": {
@@ -137,7 +144,14 @@
      "gdgdgdgdgdgdg",
      "discworld-audiobooks",
      "campursarinirwana",
-     "DiomedesDiazAlvaroLopez_ConMuchoGusto"
+     "DiomedesDiazAlvaroLopez_ConMuchoGusto",
+     "MembongkarKesesatanSyiahDariKitabMerekaUstadzAbdulSomadLc.MA",
+     "WilhelmScreamSample",
+     "Rwm-TheMotywIPrzyjaciele",
+     "khawaja004_gmail",
+     "sajumedia-lagurohani-full-kristen",
+     "SubliminalRich",
+     "HindiBhajanmp3-HanumanChalisaAartiyaan"
     ],
     "page": 2
    }
@@ -173,7 +187,12 @@
     "USUAN2100029",
     "USUAN2100024",
     "USUAN2100023",
-    "USUAN2100025"
+    "USUAN2100025",
+    "USUAN2100028",
+    "USUAN2100021",
+    "USUAN2100022",
+    "USUAN2100027",
+    "USUAN2100026"
    ]
   },
   "ccmixter": {}
@@ -266,7 +285,14 @@
   "im-ethereal-relaxation": "duration 1686 s outside 30-900 s",
   "ia-gdgdgdgdgdgdg": "community upload without creator/title",
   "ia-discworld-audiobooks--01-ColourOfMagic": "blocklist: text pattern",
-  "ia-discworld-audiobooks--02-TheLightFantastic": "blocklist: text pattern"
+  "ia-discworld-audiobooks--02-TheLightFantastic": "blocklist: text pattern",
+  "ia-freemusiccharts2012.01--freemusiccharts2012-01-30": "duration 8703 s outside 30-900 s",
+  "ia-MembongkarKesesatanSyiahDariKitabMerekaUstadzAbdulSomadLc.MA--Kajian_Hadits_-Seputar_Malu_-_Ustd._Abdul_Somad": "duration 2995 s outside 30-900 s",
+  "ia-MembongkarKesesatanSyiahDariKitabMerekaUstadzAbdulSomadLc.MA--Kajian_Hadits_Berbaik_Sangka_Kepada_Allah_-_Ustadz_Abdul_Somad_Lc._MA": "duration 1313 s outside 30-900 s",
+  "ia-WilhelmScreamSample": "licence 'http://creativecommons.org/licenses/publicdomain/' not allowed",
+  "ia-khawaja004_gmail--001_-_Rabbana": "duration 12 s outside 30-900 s",
+  "ia-khawaja004_gmail--002_-_Rabbana": "duration 28 s outside 30-900 s",
+  "ia-SubliminalRich": "community upload without creator/title"
  },
  "runs": [
   {
@@ -400,6 +426,27 @@
     "incompetech:duration 1686 s outside 30-900 s": 1
    },
    "looked": 56
+  },
+  {
+   "at": "2026-12-20T09:41:17Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 5,
+    "internetarchive/etree": 5,
+    "internetarchive/opensource_audio": 5,
+    "incompetech": 5
+   },
+   "rejected": {
+    "internetarchive:duration 8703 s outside 30-900 s": 1,
+    "internetarchive:duration 2995 s outside 30-900 s": 1,
+    "internetarchive:duration 1313 s outside 30-900 s": 1,
+    "internetarchive:licence 'http://creativecommons.org/licenses/publicdomain/' ": 1,
+    "internetarchive:duration 12 s outside 30-900 s": 1,
+    "internetarchive:duration 28 s outside 30-900 s": 1,
+    "internetarchive:community upload without creator/title": 1
+   },
+   "looked": 50
   }
  ]
 }
