@@ -41,7 +41,10 @@
      "freemusiccharts2012.01",
      "DWK149",
      "badpanda089",
-     "ca015_va_cs"
+     "ca015_va_cs",
+     "badpanda098",
+     "badpanda100",
+     "ca200_cjazz"
     ]
    },
    "etree": {
@@ -65,7 +68,11 @@
      "danieldonato2023-10-31.dankski",
      "Hairy_Larry.I_Will_Follow_You",
      "lil_sonny_boy_hisself",
-     "kglw2024-08-17.mysteryjackofficial"
+     "kglw2024-08-17.mysteryjackofficial",
+     "arkansas_blues_caravan",
+     "aqueous2019-03-16.Aqueous190316",
+     "Fishbone1997-02-26",
+     "aggie_road"
     ]
    },
    "opensource_audio": {
@@ -151,7 +158,18 @@
      "khawaja004_gmail",
      "sajumedia-lagurohani-full-kristen",
      "SubliminalRich",
-     "HindiBhajanmp3-HanumanChalisaAartiyaan"
+     "HindiBhajanmp3-HanumanChalisaAartiyaan",
+     "GtwmS03e128",
+     "nineinchnails_ghosts_I_IV",
+     "gita-nochur",
+     "ahmedokshan1999_gmail_9999",
+     "vexento-spark",
+     "1MD11082021",
+     "FelipePelaez-MasQuePalabras",
+     "EdSheeran-GiveMeLovedonnieSandsCover",
+     "siuseizam",
+     "GtwmS03e075",
+     "EastForest-TheEducationOfTheIndividualSoul"
     ],
     "page": 2
    }
@@ -192,7 +210,12 @@
     "USUAN2100021",
     "USUAN2100022",
     "USUAN2100027",
-    "USUAN2100026"
+    "USUAN2100026",
+    "USUAN2100016",
+    "USUAN2100015",
+    "USUAN2100017",
+    "USUAN2100018",
+    "USUAN2100020"
    ]
   },
   "ccmixter": {}
@@ -292,7 +315,19 @@
   "ia-WilhelmScreamSample": "licence 'http://creativecommons.org/licenses/publicdomain/' not allowed",
   "ia-khawaja004_gmail--001_-_Rabbana": "duration 12 s outside 30-900 s",
   "ia-khawaja004_gmail--002_-_Rabbana": "duration 28 s outside 30-900 s",
-  "ia-SubliminalRich": "community upload without creator/title"
+  "ia-SubliminalRich": "community upload without creator/title",
+  "ia-GtwmS03e128": "community upload without creator/title",
+  "wc-48424666": "duration 2679 s outside 30-900 s",
+  "ia-aqueous2019-03-16.Aqueous190316--01_Random_Company": "source file too large (161 MB)",
+  "ia-aqueous2019-03-16.Aqueous190316--02_Half_In_Half_Out": "source file too large (140 MB)",
+  "ia-gita-nochur": "community upload without creator/title",
+  "ia-ahmedokshan1999_gmail_9999--9999": "blocklist: Persian/Arabic script",
+  "ia-vexento-spark": "community upload without creator/title",
+  "ia-1MD11082021": "community upload without creator/title",
+  "ia-FelipePelaez-MasQuePalabras": "community upload without creator/title",
+  "ia-siuseizam--king20100921": "duration 1610 s outside 30-900 s",
+  "ia-siuseizam--king20100928": "duration 2948 s outside 30-900 s",
+  "ia-GtwmS03e075": "community upload without creator/title"
  },
  "runs": [
   {
@@ -447,6 +482,26 @@
     "internetarchive:community upload without creator/title": 1
    },
    "looked": 50
+  },
+  {
+   "at": "2026-12-21T11:05:11Z",
+   "added": 25,
+   "bySource": {
+    "wikimedia": 5,
+    "internetarchive/netlabels": 5,
+    "internetarchive/etree": 5,
+    "internetarchive/opensource_audio": 5,
+    "incompetech": 5
+   },
+   "rejected": {
+    "internetarchive:community upload without creator/title": 6,
+    "wikimedia:duration 2679 s outside 30-900 s": 1,
+    "internetarchive:source file too large": 2,
+    "internetarchive:blocklist: Persian/Arabic script": 1,
+    "internetarchive:duration 1610 s outside 30-900 s": 1,
+    "internetarchive:duration 2948 s outside 30-900 s": 1
+   },
+   "looked": 60
   }
  ]
 }
