@@ -6,6 +6,7 @@ import json, os, sys, urllib.request
 os.environ.setdefault("GITHUB_REPOSITORY", "alimotaharyn1386-pixel/nava-audio-1")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_shard as B
+os.environ["SHARD_GROWTH"] = "on"   # sections A-D2 test the old growth path
 
 budget = B.BUDGET
 man = json.loads(urllib.request.urlopen(B.shard_base(1) + "manifest.json", timeout=60).read())
@@ -80,3 +81,10 @@ idx = B.shards_index(a5, None, {1: {i[0] for i in items}})              # shard 
 assert all(v == B.shard_base(1) for v in idx["tracks"].values())
 print("   shards.json publishes only served tracks:", len(idx["tracks"]))
 print("\nall allocator checks passed")
+
+print("\n== G. (2026-12-27) default SHARD_GROWTH off: ensure-spare requests no repo and no issue")
+os.environ.pop("SHARD_GROWTH"); os.environ.pop("NAVA_SHARD_TOKEN", None)
+r = B.cmd_ensure_spare(a5)
+assert r["action"] == "growth-off" and r["needsRepo"] is None and "issue" not in r, r
+print("   result:", json.dumps(r))
+print("\nall growth-off checks passed")
