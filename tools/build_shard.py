@@ -20,6 +20,7 @@ Nothing audio is committed to git.
 
 Env: SHARD (default: number at the end of the repo name), SHARD_BUDGET_MB (default 950), GH_TOKEN (optional,
 only to raise the API rate limit; every source here is public), POLICY_REPO (default nava-audio-1),
+SHARD_GROWTH=on (default off since 2026-12-27: --ensure-spare requests no new shard repo),
 NAVA_SHARD_TOKEN (optional PAT for --ensure-spare: Administration + Contents + Workflows + Pages + Actions write
 on the shard repos, Issues write on nava-music), DRY_RUN=1.
 """
@@ -365,6 +366,12 @@ def cmd_ensure_spare(alloc=None):
         print(f"::error::shard repo(s) {lower} are missing although tracks are allocated to them")
         status["issue"] = need_issue(gh, lower[0], "administration:write", f"{shard_repo(lower[0])} is missing (it already has tracks allocated).")
         return status
+    if os.environ.get("SHARD_GROWTH", "off") != "on":
+        # 2026-12-27 (owner decision 2026-12-18): no new Pages shard repos; growth streams from source and the
+        # nava-music Releases. So no spare repo is requested and no "Audio shard N needed" issue is opened.
+        # SHARD_GROWTH=on restores the old behaviour.
+        print(f"spare shard {spare}: shard growth is off (SHARD_GROWTH != on); not requesting {shard_repo(spare)}")
+        status["action"] = "growth-off"; return status
     exists = repo_exists(gh, spare)
     if exists and pages_live(spare):
         print(f"spare shard {spare} ready: {shard_repo(spare)} with Pages at {shard_base(spare)}")
