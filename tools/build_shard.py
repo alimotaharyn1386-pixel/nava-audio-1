@@ -169,16 +169,20 @@ def shard_repo(n): return f"{OWNER}/{PREFIX}{n}"
 def shard_base(n): return f"{OWNER_PAGES}{PREFIX}{n}/"
 
 
-def allocate(items, prev, budget):
+def allocate(items, prev, budget, max_shard=None):
     """items: [(id, file, size)] in global order. prev: previous allocation dict (or None).
     Returns (allocation, log). Sticky: an id keeps its shard (unless it no longer fits there, e.g. it grew);
-    new ids go to the active shard until the next one would pass the budget, then to active + 1."""
+    new ids go to the active shard until the next one would pass the budget, then to active + 1.
+    max_shard (2026-12-27): highest shard whose repo exists. Nothing is placed above it; a track that fits nowhere
+    goes to "unplaced" (it keeps playing from nava-music Releases) instead of to a shard repo that does not exist."""
     prev = prev or {}
     pt = dict(prev.get("retired", {}), **prev.get("tracks", {}))
-    used, tracks, log, new = {}, {}, [], []
+    used, tracks, log, new, unplaced = {}, {}, [], [], {}
     for tid, fname, size in items:
         if tid in tracks: continue
         p = pt.get(tid)
+        if p and max_shard and p["shard"] > max_shard:
+            p = None
         if p and used.get(p["shard"], 0) + size <= budget:
             tracks[tid] = {"shard": p["shard"], "file": fname, "size": size}
             used[p["shard"]] = used.get(p["shard"], 0) + size
@@ -186,15 +190,21 @@ def allocate(items, prev, budget):
             if p: log.append(f"{tid}: no longer fits shard {p['shard']}, reallocated")
             new.append((tid, fname, size))
     active = max([prev.get("active", 1)] + [v["shard"] for v in tracks.values()])
+    if max_shard: active = min(active, max(max_shard, max([1] + [v["shard"] for v in tracks.values()])))
     for tid, fname, size in new:
-        if tid in tracks: continue
+        if tid in tracks or tid in unplaced: continue
         while used.get(active, 0) and used.get(active, 0) + size > budget:
+            if max_shard and active >= max_shard: break
             log.append(f"shard {active} full ({used[active]} B, next {size} B > budget {budget}); spill to shard {active + 1}")
             active += 1
+        if used.get(active, 0) and used.get(active, 0) + size > budget:
+            unplaced[tid] = {"file": fname, "size": size}
+            continue
         tracks[tid] = {"shard": active, "file": fname, "size": size}
         used[active] = used.get(active, 0) + size
         log.append(f"{tid} -> shard {active}")
-    retired = {k: v for k, v in pt.items() if k not in tracks}
+    if unplaced: log.append(f"{len(unplaced)} tracks unplaced: every existing shard (1..{max_shard}) is full; they play from nava-music Releases")
+    retired = {k: v for k, v in pt.items() if k not in tracks and k not in unplaced}
     shards = []
     for n in range(1, active + 2):
         c = sum(1 for v in tracks.values() if v["shard"] == n)
@@ -203,7 +213,7 @@ def allocate(items, prev, budget):
     alloc = {"version": 2, "budgetBytes": budget, "active": active, "spare": active + 1, "shards": shards,
              "note": "Sticky track -> shard allocation, written by tools/build_shard.py --allocate in deploy.yml. "
                      "Do not edit by hand; a track never moves to another shard while it fits.",
-             "tracks": tracks, "retired": retired}
+             "tracks": tracks, "retired": retired, "maxShard": max_shard, "unplaced": unplaced}
     return alloc, log
 
 
@@ -216,14 +226,19 @@ def changed_shards(prev, alloc):
     return sorted(n for n in set(a) | set(b) if a.get(n) != b.get(n))
 
 
-def shards_index(alloc, needs=None):
-    """The public combined index (nava-audio-1 Pages /shards.json): track id -> shard base URL."""
+def shards_index(alloc, needs=None, live=None):
+    """The public combined index (nava-audio-1 Pages /shards.json): track id -> shard base URL.
+    live (2026-12-27): {shard number: set of track ids that shard really serves now}. A track is published only
+    when its shard serves it, so the player never switches a track to a URL that returns 404 (missing shard repo,
+    or a shard that has not redeployed yet). None = no filter (offline tests)."""
+    ok = (lambda k, n: True) if live is None else (lambda k, n: k in live.get(n, ()))
     return {"version": 2, "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "budgetBytes": alloc["budgetBytes"], "active": alloc["active"], "spare": alloc["spare"],
             "shards": [dict(s, manifest=s["base"] + "manifest.json") for s in alloc["shards"]],
             "needsRepo": needs,
-            "tracks": {k: shard_base(v["shard"]) for k, v in alloc["tracks"].items()},
-            "files": {k: v["file"] for k, v in alloc["tracks"].items()}}
+            "live": sorted(live) if live is not None else None,
+            "tracks": {k: shard_base(v["shard"]) for k, v in alloc["tracks"].items() if ok(k, v["shard"])},
+            "files": {k: v["file"] for k, v in alloc["tracks"].items() if ok(k, v["shard"])}}
 
 
 ALLOC_PATH = os.path.join(HERE, "data", "allocation.json")
@@ -232,7 +247,7 @@ ALLOC_PATH = os.path.join(HERE, "data", "allocation.json")
 def cmd_allocate():
     order, _, missing, _ = global_order()
     prev = policy_file("allocation.json")
-    alloc, log = allocate([(i[3]["id"], i[0], i[1]) for i in order], prev, BUDGET)
+    alloc, log = allocate([(i[3]["id"], i[0], i[1]) for i in order], prev, BUDGET, highest_existing_shard())
     for line in log[-60:]: print(line)
     ch = changed_shards(prev, alloc)
     os.makedirs(os.path.dirname(ALLOC_PATH), exist_ok=True)
@@ -240,7 +255,8 @@ def cmd_allocate():
     with open(os.path.join(HERE, "changed-shards.txt"), "w") as f: f.write(" ".join(map(str, ch)))
     print(f"allocation: {len(alloc['tracks'])} tracks; active shard {alloc['active']}, spare {alloc['spare']}; "
           + "; ".join(f"{s['n']}: {s['count']} files {s['bytes'] / 1048576:.1f} MB ({s['state']})" for s in alloc["shards"])
-          + f"; changed shards: {ch or 'none'}; {len(missing)} missing in releases")
+          + f"; changed shards: {ch or 'none'}; {len(missing)} missing in releases; max shard {alloc['maxShard']}; "
+          + f"{len(alloc['unplaced'])} unplaced")
     return alloc
 
 
@@ -283,6 +299,24 @@ def pages_live(n):
             return r.status == 200
     except Exception:
         return False
+
+
+def served_ids(n):
+    """Track ids shard n's live manifest.json lists (empty set when its Pages do not answer)."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(shard_base(n) + "manifest.json", headers={"User-Agent": "nava-audio-shard/2.0"}), timeout=60) as r:
+            man = json.loads(r.read())
+        return {e.get("id") for e in man.get("files", {}).values() if e.get("id")}
+    except Exception:
+        return set()
+
+
+def highest_existing_shard():
+    """Highest n such that shard repos 1..n all exist (2026-12-27). SHARD_MAX env overrides (tests)."""
+    if os.environ.get("SHARD_MAX"): return int(os.environ["SHARD_MAX"])
+    gh, n = GH("", True), 1
+    while repo_exists(gh, n + 1): n += 1
+    return n
 
 
 def need_issue(gh, n, missing_perm, detail):
@@ -464,8 +498,13 @@ def cmd_build():
     if alloc and SHARD == 1:
         sp = os.path.join(HERE, "spare-status.json")
         needs = json.load(open(sp)).get("needsRepo") if os.path.exists(sp) else None
-        with open(os.path.join(OUT, "shards.json"), "w") as f: json.dump(shards_index(alloc, needs), f, ensure_ascii=False)
-        print(f"shards.json: {len(alloc['tracks'])} tracks over {alloc['active']} shard(s), spare {alloc['spare']}, needsRepo {needs}")
+        used_shards = sorted({v["shard"] for v in alloc["tracks"].values()})
+        live = {n: ({e.get("id") for e in files.values()} if n == SHARD else served_ids(n)) for n in used_shards}
+        live = {n: ids for n, ids in live.items() if ids}
+        idx = shards_index(alloc, needs, live)
+        with open(os.path.join(OUT, "shards.json"), "w") as f: json.dump(idx, f, ensure_ascii=False)
+        print(f"shards.json: {len(idx['tracks'])} of {len(alloc['tracks'])} allocated tracks published (served by shards {sorted(live)}), "
+              f"spare {alloc['spare']}, needsRepo {needs}")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(OUT, "index.html"), "w") as f:
         f.write('<!doctype html><meta charset="utf-8"><title>NAVA audio %d</title><meta name="robots" content="noindex">'

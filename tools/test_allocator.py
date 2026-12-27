@@ -65,3 +65,18 @@ assert not moved
 a4, _ = B.allocate(items + sim, a3, budget)
 print(f"   blocklist lifted -> {gone} back in shard {a4['tracks'][gone]['shard']}")
 print("\nall assertions passed")
+
+print("\n== F. (2026-12-27) only shards 1..2 exist: nothing is placed above max_shard; extras are unplaced")
+big = items + [(f"cap-{k:04d}", f"cap-{k:04d}.mp3", 3_000_000) for k in range(800)]
+a5, log = B.allocate(big, a1, budget, max_shard=2)
+assert max(v["shard"] for v in a5["tracks"].values()) <= 2
+assert a5["active"] <= 2 and len(a5["tracks"]) + len(a5["unplaced"]) == len(big)
+assert all(a5["tracks"][i[0]]["shard"] == 1 for i in items)            # sticky still holds
+spilled, _ = B.allocate(big, None, budget)                              # old behaviour (no cap) for comparison
+a6, _ = B.allocate(big, spilled, budget, max_shard=2)                   # an allocation that already spilled is pulled back
+assert max(v["shard"] for v in a6["tracks"].values()) <= 2
+print("   capped:", [(s["n"], s["count"], s["state"]) for s in a5["shards"]], "| unplaced", len(a5["unplaced"]))
+idx = B.shards_index(a5, None, {1: {i[0] for i in items}})              # shard 2 serves nothing yet
+assert all(v == B.shard_base(1) for v in idx["tracks"].values())
+print("   shards.json publishes only served tracks:", len(idx["tracks"]))
+print("\nall allocator checks passed")
